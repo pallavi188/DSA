@@ -1,32 +1,32 @@
 class Solution {
 public:
     bool isValidSudoku(vector<vector<char>>&board){
-       //row validity check
-       for(int row=0;row<9;row++){
+       //step 1 row validity check
+       for(int row = 0;row<9;row++){
         unordered_set<char>seen;
         for(int i=0;i<9;i++){
-            if(board[row][i]=='.')continue;
-            if(seen.count(board[row][i]))return false;
-            seen.insert(board[row][i]);
+            if(board[i][row] == '.')continue;
+            if(seen.count(board[i][row]))return false;
+            seen.insert(board[i][row]);
         }
        }
-       //column validity check
-       for(int col = 0;col<9;col++){
+       //step 2 column validity check
+       for(int col=0;col<9;col++){
         unordered_set<char>seen;
-        for(int i=0;i<9;i++){
-            if(board[i][col]=='.')continue;
-            if(seen.count(board[i][col]))return false;
-            seen.insert(board[i][col]);
+        for(int j=0;j<9;j++){
+            if(board[col][j]=='.')continue;
+            if(seen.count(board[col][j]))return false;
+            seen.insert(board[col][j]);
         }
        }
-       //3*3 square matrix check validity
-       for(int sq=0;sq<9;sq++){
+       //step 3 3*3 matrix validity check
+       for(int mat=0;mat<9;mat++){
         unordered_set<char>seen;
         for(int i=0;i<3;i++){
             for(int j=0;j<3;j++){
-                int row = (sq/3)*3+i;
-                int col = (sq % 3)*3+j;
-                if(board[row][col]=='.')continue;
+                int row = (mat/3)*3+i;
+                int col = (mat%3)*3+j;
+                if(board[row][col] == '.')continue;
                 if(seen.count(board[row][col]))return false;
                 seen.insert(board[row][col]);
             }
