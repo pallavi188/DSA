@@ -6,18 +6,15 @@ public:
       for(int i=0;i<n;i++){
         freq[nums[i]]++;
       }
-      vector<pair<int,int>>vec;
+      priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>>pq;
       for(auto &it : freq){
-        vec.push_back({it.first,it.second});
+        pq.push({it.second,it.first});
+        if(pq.size() > k)pq.pop();
       }
-      //sort the vector on the basis of freq
-      sort(vec.begin(), vec.end(), [](pair<int,int>&a, pair<int,int>&b) {
-            return a.second > b.second;
-        });
-
       vector<int>ans;
-      for(int i=0;i<k;i++){
-        ans.push_back(vec[i].first);
+      while(!pq.empty()){
+        ans.push_back(pq.top().second);
+        pq.pop();
       }
       return ans;
     }
