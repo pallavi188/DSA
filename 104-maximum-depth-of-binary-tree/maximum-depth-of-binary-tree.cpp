@@ -11,12 +11,12 @@
  */
 class Solution {
 public:
-    int height(TreeNode* root){
-        if(root==NULL) return 0;
-      int left_height = 1+height(root->left);
-        int right_height = 1+height(root->right);
-        return max(left_height,right_height);
-    }
+   int height(TreeNode* root){
+    if(!root) return 0;
+    int leftHeight = 1 + height(root->left);
+    int rightHeight = 1 + height(root->right);
+    return max(leftHeight,rightHeight);
+   }
     int maxDepth(TreeNode* root) {
         return height(root);
     }
