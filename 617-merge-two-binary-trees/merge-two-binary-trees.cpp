@@ -12,23 +12,23 @@
 class Solution {
 public:
     TreeNode* mergeTrees(TreeNode* root1, TreeNode* root2) {
-        if(root1 == NULL)return root2;
-        if(root2==NULL)return root1;
+        if(!root1)return root2;
+        if(!root2)return root1;
         queue<pair<TreeNode*,TreeNode*>>q;
         q.push({root1,root2});
         while(!q.empty()){
-            TreeNode* ptr1 = q.front().first;
-            TreeNode* ptr2 = q.front().second;
-            ptr1->val = (ptr1->val)+(ptr2->val);
+            TreeNode* node1 = q.front().first;
+            TreeNode* node2 = q.front().second;
+            node1->val = node1->val + node2->val;
             q.pop();
-            if((ptr1->left)&&(ptr2->left))
-            q.push({ptr1->left,ptr2->left});
-            else if((!ptr1->left) && (ptr2->left))
-            ptr1->left = ptr2->left;
-            if((ptr1->right) &&(ptr2->right))
-            q.push({ptr1->right,ptr2->right});
-            else if((!ptr1->right) && (ptr2->right))
-            ptr1->right = ptr2->right;
+            if((node1->left) && (node2->left))
+            q.push({node1->left,node2->left});
+            else if((!node1->left) && (node2->left))
+            node1->left = node2->left;
+            if((node1->right) &&  (node2->right))
+            q.push({node1->right , node2->right});
+            else if((!node1->right) && (node2->right))
+            node1->right = node2->right;
         }
         return root1;
     }
