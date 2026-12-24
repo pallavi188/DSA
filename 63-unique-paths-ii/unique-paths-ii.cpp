@@ -1,23 +1,19 @@
 class Solution {
 public:
 int mod= (int)(1e9+2);
-   //tabulation
-    int uniquePathsWithObstacles(vector<vector<int>>& obstacleGrid) {
-        int n = obstacleGrid.size();
-        int m = obstacleGrid[0].size();
-        vector<vector<int>>dp(n,vector<int>(m,0));
-        for(int i=0;i<n;i++){
-            for(int j=0;j<m;j++){
-                 if(obstacleGrid[i][j] == 1) dp[i][j] =0;
-              else  if(i==0 && j==0) dp[i][j] = 1;
-               else{
-                int up =0,left =0;
-                if(i>0) up = dp[i-1][j];
-                if(j>0) left = dp[i][j-1];
-                dp[i][j] = up+left;
-               }
-            }
-        }
-        return dp[n-1][m-1];
+    int f(int row,int col,vector<vector<int>>&grid,vector<vector<int>>&dp){
+        if(row>=0 && col>=0 && grid[row][col] == 1)return 0;
+        if(row==0 && col==0)return 1;
+        if(row<0 || col <0)return 0;
+        if(dp[row][col] != -1)return dp[row][col];
+        int left = f(row-1,col,grid,dp);
+        int up = f(row,col-1,grid,dp);
+        return dp[row][col] = (left+up);
+    }
+    int uniquePathsWithObstacles(vector<vector<int>>& grid) {
+        int n = grid.size();
+        int m = grid[0].size();
+        vector<vector<int>>dp(n,vector<int>(m,-1));
+        return f(n-1,m-1,grid,dp);
     }
 };
