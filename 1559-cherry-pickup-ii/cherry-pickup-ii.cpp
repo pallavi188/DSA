@@ -1,32 +1,29 @@
 class Solution {
 public:
-int f(int i , int j1,int j2,vector<vector<int>>& grid,vector<vector<vector<int>>>&dp){
-    int n = grid.size();
-    int m = grid[0].size();
-    if(j1<0 || j1 >= m || j2<0 || j2>=m)
-    return -1e8;
-    if(i == n-1){
-        if(j1 == j2) return grid[i][j1];
-        else return grid[i][j1] + grid[i][j2];
-    }
-    if(dp[i][j1][j2] != -1) return dp[i][j1][j2];
-
-    //explore all the path alice and bob go together
-
-    int maxi = -1e8;
-    for(int dj1 = -1;dj1<=1;dj1++){
-        for(int dj2 =-1;dj2<=1;dj2++){
-            if(j1 == j2) maxi = max(maxi,grid[i][j1]+f(i+1,j1+dj1,j2+dj2,grid,dp));
-            else maxi = max(maxi,grid[i][j1]+grid[i][j2] + f(i+1,j1+dj1,j2+dj2,grid,dp));
-        }
-    }
-    return dp[i][j1][j2] =  maxi;
-}
-    int cherryPickup(vector<vector<int>>& grid) {
-       
+    int f(int r,int c1,int c2,vector<vector<int>>&grid,vector<vector<vector<int>>>&dp){
         int n = grid.size();
         int m = grid[0].size();
-         vector<vector<vector<int>>>dp(n,vector<vector<int>>(m,vector<int>(m,-1)));
+        if(c1<0||c1 >= m || c2<0 ||c2>=m)return -1e8;
+        if(r == n-1){
+            if(c1 == c2)return grid[n-1][c1];
+            else return grid[n-1][c1] + grid[n-1][c2];
+        }
+        int maxi = -1e9;
+        //explore all the paths for every movement of robot1 there are 3 movements for robot2
+        if(dp[r][c1][c2] != -1)return dp[r][c1][c2];
+        for(int dc1 = -1;dc1<=1;dc1++){
+            for(int dc2=-1;dc2<=1;dc2++){
+                if(c2 == c1)maxi = max(maxi , grid[r][c1] + f(r+1,c1+dc1,c2+dc2,grid,dp));
+                else
+                maxi = max(maxi,grid[r][c1]+grid[r][c2] + f(r+1,c1+dc1,c2+dc2,grid,dp));
+            }
+        }
+        return dp[r][c1][c2] = maxi;
+    }
+    int cherryPickup(vector<vector<int>>& grid) {
+        int n = grid.size();
+        int m = grid[0].size();
+        vector<vector<vector<int>>>dp(n,vector<vector<int>>(m,vector<int>(m,-1)));
         return f(0,0,m-1,grid,dp);
     }
 };
