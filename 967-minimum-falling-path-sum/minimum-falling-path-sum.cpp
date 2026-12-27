@@ -1,37 +1,29 @@
 class Solution {
 public:
-    
     int minFallingPathSum(vector<vector<int>>& matrix) {
-        int n=matrix.size();
-        //space optemization
-        //vector<vector<int>>dp(n,vector<int>(n,-1));
-        vector<int>prev(n,0),curr(n,0);
-
-        for(int j=0;j<n;j++){
-           prev[j] = matrix[0][j];
+     int n = matrix.size();
+     int m = matrix[0].size();
+     vector<vector<int>>dp(n,vector<int>(m,0));
+     //base case
+     for(int j=0;j<m;j++){
+        dp[0][j] = matrix[0][j];
+     }
+     for(int row =1;row<n;row++){
+        for(int col =0;col<m;col++){
+            int up = matrix[row][col] + dp[row-1][col];
+            int left = matrix[row][col];
+            if(col-1 >= 0)left += dp[row-1][col-1];
+            else left += 1e9;
+            int right = matrix[row][col];
+            if(col+1 < m)right += dp[row-1][col+1];
+            else right += 1e9;
+            dp[row][col] = min({up,left,right});
         }
-            for(int i=1;i<n;i++){
-               for(int j=0;j<n;j++){
-                int up = matrix[i][j] + prev[j];
-                int ld = matrix[i][j];
-                if(j-1>=0){
-                    ld += prev[j-1];
-                }else{
-                    ld += 1e9;
-                }
-                int rd = matrix[i][j];
-                if(j+1<n) rd += prev[j+1];
-                else rd += 1e9;
-                curr[j] = min(up , min(ld,rd));
-               }
-               prev = curr;
-            }
-        
-
-        int mini = prev[0];
-        for(int j=0;j<n;j++){
-            mini = min(mini,prev[j]);
-        }
-        return mini;
+     }
+     int miniPathSum = 1e9;
+     for(int j=0;j<m;j++){
+        miniPathSum = min(miniPathSum,dp[n-1][j]);
+     }
+      return miniPathSum;
     }
 };
