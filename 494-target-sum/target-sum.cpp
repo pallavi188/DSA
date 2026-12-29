@@ -1,26 +1,26 @@
 class Solution {
 public:
-   
+    int f(int idx,vector<int>&nums,int t,vector<vector<int>>&dp){
+       if(idx == 0){
+    if(t == 0 && nums[0] == 0) return 2;
+    if(t == 0 || nums[0] == t) return 1;
+    return 0;
+}
+        if(dp[idx][t] != -1)return dp[idx][t];
+        int notPick = f(idx-1,nums,t,dp);
+        int pick = 0;
+        if(nums[idx]<=t)pick = f(idx-1,nums,t - nums[idx],dp);
+        return dp[idx][t] =  pick + notPick;
+    }
     int findTargetSumWays(vector<int>& nums, int target) {
-        int n = nums.size();
-        int totalSum = 0;
-        for(int i=0;i<n;i++)totalSum += nums[i];
-        if(abs(target) > totalSum)return 0;
-        if((totalSum+target)%2 != 0)return 0;
-        int reqSum = (totalSum + target)/2;
-        vector<vector<int>>dp(n+1,vector<int>(reqSum+1,0));
-        //base case
-         dp[n][0] = 1;
-
-        for(int i=n-1;i>=0;i--){
-            for(int rs = 0;rs<=reqSum;rs++){
-                int pick = 0;
-                if(nums[i] <= rs)
-                pick = dp[i+1][rs-nums[i]];
-                int not_pick = dp[i+1][rs];
-                dp[i][rs] = (pick + not_pick);
-            }
-        }
-        return dp[0][reqSum];
+       int n = nums.size();
+       int sum = 0;
+      
+       for(int &it:nums)sum += it;
+       int t = (sum - target)/2;
+       if(abs(target) > sum || (sum-target)%2 != 0)
+       return 0;
+        vector<vector<int>>dp(n,vector<int>(t+1,-1));
+       return f(n-1,nums,t,dp);
     }
 };
