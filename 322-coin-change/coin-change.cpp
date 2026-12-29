@@ -1,27 +1,22 @@
 class Solution {
 public:
+    int f(int idx,vector<int>&coins,int amount,vector<vector<int>>&dp){
+        if(idx == 0){
+            if(amount%coins[0] == 0)return amount/coins[0];
+            else return 1e9;
+        }
+        if(dp[idx][amount] != -1)return dp[idx][amount];
+        int notPick = f(idx-1,coins,amount,dp);
+        int pick = 1e9;
+        if(amount >= coins[idx]) pick = 1 + f(idx,coins,amount-coins[idx],dp);
+        return dp[idx][amount] = min(pick,notPick);
+    }
     int coinChange(vector<int>& coins, int amount) {
-        int n = coins.size();
-        vector<vector<int>>dp(n+1,vector<int>(amount + 1,0));
-        //base case
-        for(int amt=0;amt<=amount;amt++){
-            if(amt % coins[0] == 0)dp[0][amt] = amt/coins[0];
-            else 
-            dp[0][amt]=1e9;
-        }
-        for(int i=1;i<n;i++){
-            for(int a=0;a<=amount;a++){
-                int pick = 1e9;
-                int not_pick = dp[i-1][a];
-                if(coins[i] <= a){
-                    pick = 1 + dp[i][a - coins[i]];
-                   
-                }
-                 dp[i][a] = min(pick,not_pick);
-            }
-        }
-        if(dp[n-1][amount] == 1e9)return -1;
-        else 
-        return dp[n-1][amount];
+       int n = coins.size();
+       vector<vector<int>>dp(n,vector<int>(amount+1,-1));
+       int ans =  f(n-1,coins,amount,dp);
+       if(ans >= 1e9)return -1;
+       else
+       return ans;
     }
 };
