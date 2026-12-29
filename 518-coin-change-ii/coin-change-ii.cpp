@@ -1,22 +1,19 @@
 class Solution {
 public:
+    int f(int idx,vector<int>&coins,int amount,vector<vector<int>>&dp){
+        if(idx == 0){
+            if(amount % coins[0] == 0)return 1;
+            else return 0;
+        }
+        if(dp[idx][amount] != -1) return dp[idx][amount];
+        int notPick = f(idx-1,coins,amount,dp);
+        int pick = 0;
+        if(amount >= coins[idx])pick = f(idx,coins,amount - coins[idx],dp);
+        return dp[idx][amount] = pick + notPick;
+    }
     int change(int amount, vector<int>& coins) {
         int n = coins.size();
-        vector<int>prev(amount+1,0),curr(amount+1,0);
-
-          for (int T = 0; T <= amount; ++T) {
-            prev[T] = (T % coins[0] == 0) ? 1 : 0;
-        }
-
-        for(int i=1;i<n;++i){
-            for(int j=0;j<=amount;++j){
-                long notTake = prev[j];
-                long take = 0;
-                if(coins[i]<= j) take = curr[j-coins[i]];
-                 curr[j] = take + notTake ;
-            }
-            prev = curr;
-        }
-        return prev[amount];
+        vector<vector<int>>dp(n,vector<int>(amount+1,-1));
+        return f(n-1,coins,amount,dp);
     }
 };
