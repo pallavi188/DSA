@@ -1,21 +1,22 @@
 class Solution {
 public:
-    int f(int idx,vector<int>&nums,int target,vector<vector<int>>&dp){
-        if(target == 0)return 0;
-        if(idx == 0){
-            if(target == nums[0])return 1;
-            return -1e9;
-        }
-        if(dp[idx][target] != -1)return dp[idx][target];
-        int notPick = f(idx-1,nums,target,dp);
-        int pick = -1e9;
-        if(target >= nums[idx]) pick = 1 + f(idx-1,nums,target-nums[idx],dp);
-        return dp[idx][target] = max(pick,notPick);
-    }
     int lengthOfLongestSubsequence(vector<int>& nums, int target) {
         int n = nums.size();
-        vector<vector<int>>dp(n,vector<int>(target+1,-1));
-        int ans = f(n-1,nums,target,dp);
+        vector<vector<int>>dp(n,vector<int>(target+1,0));
+        for(int idx=0;idx<n;idx++)dp[idx][0] = 0;
+        for(int t=1;t<=target;t++){
+            if(t == nums[0])dp[0][t] = 1;
+            else dp[0][t] = -1e9;
+        }
+        for(int idx=1;idx<n;idx++){
+            for(int t=1;t<=target;t++){
+                int notPick = dp[idx-1][t];
+                int pick = -1e9;
+                if(t >= nums[idx])pick = 1+dp[idx-1][t-nums[idx]];
+                dp[idx][t] = max(pick,notPick);
+            }
+        }
+        int ans = dp[n-1][target];
         return ans <0 ? -1 : ans;
     }
 };
