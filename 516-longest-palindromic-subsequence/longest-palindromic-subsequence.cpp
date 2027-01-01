@@ -1,11 +1,11 @@
 class Solution {
 public:
-    int LCS(string s,string t,vector<vector<int>>&dp){
+    int lcs(string s,string t,vector<vector<int>>&dp){
         int n = s.length();
-        
         for(int i=1;i<=n;i++){
             for(int j=1;j<=n;j++){
-                if(s[i-1] == t[j-1]) dp[i][j] = 1 + dp[i-1][j-1];
+                
+                if(s[i-1]==t[j-1]) dp[i][j] = 1 + dp[i-1][j-1];
                 else
                 dp[i][j] = max(dp[i-1][j],dp[i][j-1]);
             }
@@ -13,10 +13,10 @@ public:
         return dp[n][n];
     }
     int longestPalindromeSubseq(string s) {
-        int n = s.length();
-        string t = s;
-        reverse(t.begin(),t.end());
-        vector<vector<int>>dp(n+1,vector<int>(n+1,0));
-        return LCS(s,t,dp);
+       int n = s.length();
+       string t = s;
+       reverse(t.begin(),t.end());
+       vector<vector<int>>dp(n+1,vector<int>(n+1,0));
+       return lcs(s,t,dp);
     }
 };
